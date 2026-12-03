@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AstroTree AVL | Explorador astronômico</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">✧</span><div><h1>Astro<span>Tree</span> <small>AVL</small></h1><p>EXPLORADOR ASTRONÔMICO</p></div></div>
+  <div class="top-actions"><span id="balanceStatus" class="pill">Carregando…</span><a href="/docs" target="_blank" rel="noopener">API ↗</a></div>
+</header>
+<main>
+  <section class="intro"><span class="eyebrow">ESTRUTURAS DE DADOS / ÁRVORE BINÁRIA DE BUSCA</span><h2>Explore o universo em equilíbrio.</h2><p>Os diâmetros determinam a posição dos corpos celestes. A AVL reorganiza seus ramos automaticamente.</p></section>
+  <section class="stats" aria-label="Estatísticas">
+    <article><span>Nós</span><strong id="totalNodes">–</strong><small>Corpos cadastrados</small></article>
+    <article><span>Altura</span><strong id="treeHeight">–</strong><small>Em arestas</small></article>
+    <article><span>Folhas</span><strong id="totalLeaves">–</strong><small>Nós sem filhos</small></article>
+    <article><span>Arestas</span><strong id="totalEdges">–</strong><small>Conexões</small></article>
+    <article><span>Níveis</span><strong id="totalLevels">–</strong><small>Raiz no nível 0</small></article>
+    <article><span>FB da raiz</span><strong id="rootFactor">–</strong><small>Altura E − D</small></article>
+  </section>
+  <section class="workspace">
+    <aside class="panel controls">
+      <h3>Exploração</h3>
+      <form id="searchForm"><label for="searchInput">Nome do corpo celeste</label><input id="searchInput" placeholder="Ex.: Terra" required><button type="submit">Pesquisar nome</button></form>
+      <form id="diameterForm"><label for="diameterInput">Diâmetro (km)</label><input id="diameterInput" type="number" min="0" step="any" placeholder="Ex.: 12742" required><button type="submit">Busca binária</button></form>
+      <hr><span class="eyebrow">GERENCIAMENTO</span>
+      <button id="addButton" class="primary">+ Cadastrar corpo</button><button id="editButton" disabled>Editar nó selecionado</button><button id="deleteButton" class="danger" disabled>Remover nó selecionado</button>
+      <hr><span class="eyebrow">PERCURSOS</span>
+      <button data-algorithm="preorder">Pré-ordem · R E D</button><button data-algorithm="inorder">Em ordem · E R D</button><button data-algorithm="postorder">Pós-ordem · E D R</button><button data-algorithm="bfs">BFS · Por níveis</button>
+      <label for="speed">Intervalo entre visitas</label><input id="speed" type="range" min="100" max="1500" step="100" value="500"><small id="speedLabel">500 ms</small>
+      <button id="leavesButton">Identificar folhas</button><button id="pathButton" disabled>Destacar caminho</button><button id="clearButton">Limpar destaques</button>
+      <hr><button id="validateButton">Validar estrutura AVL</button><button id="resetButton" class="danger">Restaurar catálogo inicial</button>
+    </aside>
+    <section class="panel map">
+      <div class="map-header"><div><span class="eyebrow">VISUALIZAÇÃO BINÁRIA</span><h3>Mapa astronômico</h3></div><div class="zoom-controls"><button id="zoomOut" aria-label="Diminuir zoom">−</button><button id="zoomReset">Ajustar</button><button id="zoomIn" aria-label="Aumentar zoom">+</button></div></div>
+      <div class="rule"><span>← Esquerda: maiores</span><span>Direita: menores →</span></div>
+      <div id="treeViewport" tabindex="0" aria-label="Mapa da árvore binária, com rolagem quando ampliado"><svg id="treeSvg" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Árvore AVL"></svg></div>
+      <div class="legend"><span><i class="star"></i> Estrela</span><span><i class="planet"></i> Planeta</span><span><i class="moon"></i> Satélite</span><span><i class="dwarf"></i> Planeta anão</span><span><i class="visited"></i> Visitado</span><span>FB = fator de balanceamento</span></div>
+      <div id="status" role="status" aria-live="polite">Carregando universo…</div>
+    </section>
+    <aside class="panel details"><span class="eyebrow">EXPLORADOR</span><h3>Informações do nó</h3><div id="nodeDetails">Selecione um corpo celeste.</div><hr><h3>Ordem de visita</h3><p id="algorithmInfo" class="muted">Escolha um percurso para acompanhar o algoritmo.</p><div id="traversalLog"></div><hr><h3>Últimas rotações</h3><div id="rotationLog" class="muted">Faça uma inserção ou remoção para observar o balanceamento.</div></aside>
+  </section>
+  <section class="explain panel"><strong>Como interpretar a árvore?</strong><p>As ligações representam a ordenação por diâmetro, não órbitas. Cada nó tem até dois filhos. O fator de balanceamento de cada nó AVL deve ser −1, 0 ou +1. A raiz pode mudar após uma rotação.</p></section>
+</main>
+<dialog id="nodeDialog"><form id="nodeForm"><span class="eyebrow">CATÁLOGO AVL</span><h2 id="dialogTitle">Cadastrar corpo celeste</h2><p class="muted">O algoritmo escolhe a posição de acordo com o diâmetro. Não é necessário escolher um nó pai.</p><label for="nameField">Nome</label><input id="nameField" required maxlength="100"><label for="diameterField">Diâmetro (km)</label><input id="diameterField" type="number" min="0" step="any" required><label for="categoryField">Categoria</label><select id="categoryField" required><option>Planeta</option><option>Estrela</option><option>Satélite Natural</option><option>Planeta Anão</option><option>Asteroide</option><option>Cometa</option><option>Outro</option></select><label for="descriptionField">Descrição</label><textarea id="descriptionField" rows="4"></textarea><p id="formError" role="alert" class="danger"></p><div class="dialog-actions"><button type="button" id="cancelButton">Cancelar</button><button type="submit" class="primary" id="saveButton">Salvar</button></div></form></dialog>
+<footer>AstroTree AVL · Estruturas de Dados · Python / FastAPI</footer>
+</body>
+</html>

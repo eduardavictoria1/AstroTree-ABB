@@ -1,0 +1,37 @@
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Backup da versão anterior
+backup_v1/
+
+# Configurações locais
+.vscode/
+.idea/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Arquivos temporários
+*.tmp
+*.log
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Dados locais gerados pelo sistema
+data.json
+avl_data.json
+
+# Cache de testes
+.pytest_cache/
+.coverage
