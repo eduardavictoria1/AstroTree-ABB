@@ -1,38 +1,75 @@
 
-# AstroTree AVL
+# AstroTree — Explorador Astronômico
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![AVL](https://img.shields.io/badge/Data_Structure-AVL-8B5CF6?style=for-the-badge)
-![Tests](https://img.shields.io/badge/Tests-28_passed-success?style=for-the-badge)
+![BST](https://img.shields.io/badge/Binary_Search_Tree-8B5CF6?style=for-the-badge)
+![Tests](https://img.shields.io/badge/Tests-32_passed-success?style=for-the-badge)
 
 ## Sobre o projeto
 
 O AstroTree é uma aplicação educacional que une astronomia
-e computação para demonstrar o funcionamento de uma Árvore
-Binária de Busca Autobalanceável (AVL).
+e estruturas de dados por meio da implementação de uma
+Árvore Binária de Busca (ABB), também conhecida como
+Binary Search Tree (BST).
 
-O sistema permite cadastrar, organizar, pesquisar e comparar
-corpos celestes, utilizando seus diâmetros como chave de
-ordenação.
+O sistema permite cadastrar, organizar, pesquisar e
+comparar corpos celestes utilizando seus diâmetros
+como chave de ordenação.
 
-A aplicação foi desenvolvida no contexto da disciplina de
-Estruturas de Dados do curso de Engenharia de Software.
+Projeto desenvolvido para a disciplina de Estruturas
+de Dados do curso de Engenharia de Software.
 
 ## Problema
 
-A organização e a localização de informações em grandes
-catálogos podem exigir muitas comparações quando são
-utilizadas estruturas de dados não ordenadas.
+A busca por informações em catálogos não ordenados
+pode exigir a comparação de todos os elementos
+até encontrar o registro desejado.
 
 ## Solução
 
-O AstroTree utiliza uma árvore AVL para organizar os corpos
-celestes de acordo com seus diâmetros, garantindo uma
-estrutura ordenada e balanceada.
+Utilizamos uma Árvore Binária de Busca para organizar
+os corpos celestes de acordo com seus diâmetros.
 
-Cada nó representa um corpo celeste e possui:
+Cada corpo celeste representa um nó da árvore,
+seguindo as seguintes regras:
+
+- Valores maiores ficam à esquerda.
+- Valores menores ficam à direita.
+- Cada nó possui no máximo dois filhos.
+- Cada nó, exceto a raiz, possui apenas um pai.
+- A estrutura não permite ciclos.
+- Cada diâmetro é uma chave única.
+
+A posição dos elementos é determinada automaticamente
+pelas comparações realizadas durante a inserção.
+
+A implementação utiliza uma ABB tradicional,
+sem rotações ou balanceamento automático.
+
+## Funcionalidades
+
+- Visualização gráfica e interativa da árvore;
+- Cadastro de corpos celestes;
+- Edição e remoção de nós;
+- Busca binária por diâmetro;
+- Pesquisa por nome;
+- Contagem de comparações durante a busca;
+- Animação dos caminhos percorridos;
+- Identificação de nós folha;
+- Identificação do nó pai e dos filhos;
+- Cálculo de altura e profundidade;
+- Fator de balanceamento informativo;
+- Validação da estrutura;
+- Estatísticas da árvore;
+- Persistência dos dados em JSON;
+- Controle de zoom;
+- Restauração do catálogo inicial.
+
+## Estrutura dos nós
+
+Cada nó armazena:
 
 - Nome;
 - Diâmetro em quilômetros;
@@ -40,82 +77,72 @@ Cada nó representa um corpo celeste e possui:
 - Descrição;
 - Referência ao filho esquerdo;
 - Referência ao filho direito;
-- Altura utilizada no balanceamento.
+- Altura.
 
-A ordenação segue a convenção:
+## Exemplo de organização
 
-- Valores maiores à esquerda;
-- Valores menores à direita;
-- No máximo dois filhos por nó;
-- Ausência de ciclos;
-- Balanceamento automático por rotações.
+              Terra (12742)
+               /         \
+      Júpiter (139820)   Marte (6779)
+              /
+       Sol (1392700)
 
-## Funcionalidades
+Os elementos maiores são inseridos à esquerda
+e os menores à direita.
 
-- Visualização gráfica e interativa da árvore AVL;
-- Cadastro, edição e remoção de corpos celestes;
-- Busca binária por diâmetro;
-- Pesquisa por nome;
-- Contagem de comparações durante a busca;
-- Balanceamento automático;
-- Histórico das últimas rotações;
-- Identificação de nós folha;
-- Cálculo de altura e profundidade;
-- Visualização do fator de balanceamento;
-- Identificação do caminho entre a raiz e um nó;
-- Validação da estrutura AVL;
-- Persistência de dados em JSON;
-- Controle de zoom;
-- Animação dos algoritmos de percurso.
+As conexões representam a ordenação por diâmetro,
+e não relações orbitais.
 
-## Estruturas de Dados
+## Algoritmos de percurso
 
-### Percursos implementados
-
-| Algoritmo | Ordem de visita |
+| Percurso | Ordem de visita |
 |---|---|
-| Pré-ordem | Raiz, esquerda, direita |
-| Em ordem | Esquerda, raiz, direita |
-| Pós-ordem | Esquerda, direita, raiz |
+| Pré-ordem | Raiz, esquerda e direita |
+| Em ordem | Esquerda, raiz e direita |
+| Pós-ordem | Esquerda, direita e raiz |
 | BFS | Percurso por níveis |
 
-Como a árvore utiliza maiores à esquerda e menores à
-direita, o percurso em ordem retorna os elementos em
-ordem decrescente de diâmetro.
+O percurso em ordem retorna os corpos celestes
+em ordem decrescente de diâmetro.
 
-### Balanceamento AVL
+## Busca binária
 
-O fator de balanceamento é calculado pela diferença entre
-as alturas das subárvores esquerda e direita.
+A busca começa pela raiz e compara o diâmetro
+procurado com o diâmetro do nó atual.
 
-FB = altura esquerda - altura direita
+- Se forem iguais, o elemento foi encontrado.
+- Se for maior, a busca segue à esquerda.
+- Se for menor, a busca segue à direita.
+- Se não existir outro nó, o elemento não foi encontrado.
 
-Para cada nó de uma AVL válida, o fator de balanceamento
-deve ser -1, 0 ou +1.
+A interface permite acompanhar visualmente cada
+comparação realizada pelo algoritmo.
 
-O sistema implementa os quatro casos de rotação:
+## Complexidade computacional
 
-- LL: rotação simples à direita;
-- RR: rotação simples à esquerda;
-- LR: rotação dupla esquerda-direita;
-- RL: rotação dupla direita-esquerda.
+| Operação | Caso favorável com árvore balanceada | Pior caso |
+|---|---|---|
+| Busca por diâmetro | O(log n) | O(n) |
+| Inserção na estrutura | O(log n) | O(n) |
+| Remoção na estrutura | O(log n) | O(n) |
+| Busca por nome | O(n) | O(n) |
+| Percursos | O(n) | O(n) |
 
-### Complexidade
+As operações de busca por chave, inserção e remoção
+dependem da altura da árvore, sendo representadas
+por O(h).
 
-| Operação | Complexidade |
-|---|---|
-| Busca binária por diâmetro | O(log n) |
-| Busca por nome | O(n) |
-| Inserção interna na AVL | O(log n) |
-| Remoção interna na AVL | O(log n) |
-| Percursos | O(n) |
-| Validação da estrutura | O(n) |
+O cadastro completo também verifica nomes duplicados,
+o que exige uma busca adicional de O(n).
 
-O cadastro completo possui custo adicional de O(n) devido
-à verificação de nomes duplicados.
+A gravação dos dados em JSON possui custo adicional
+de O(n).
 
-A persistência em JSON também exige percorrer os nós
-da árvore.
+Uma ABB tradicional pode ficar desbalanceada
+dependendo da ordem de inserção dos elementos.
+
+O balanceamento não é uma condição obrigatória
+para que a estrutura seja considerada válida.
 
 ## Tecnologias utilizadas
 
@@ -134,14 +161,13 @@ da árvore.
 - JavaScript
 - SVG
 
-### Qualidade de Software
+### Testes
 
 - Unittest
 - Testes unitários
-- Testes de integração
 - Validação de estrutura de dados
 
-## Arquitetura
+## Organização do projeto
 
     AstroTree/
     ├── static/
@@ -158,8 +184,12 @@ da árvore.
     ├── .gitignore
     └── README.md
 
-Os arquivos da implementação original de árvore genérica
-também foram preservados no projeto.
+Os nomes de alguns arquivos foram preservados
+da implementação anterior para manter a
+compatibilidade entre os módulos.
+
+A implementação atual utiliza a classe
+BinarySearchTree, sem balanceamento automático.
 
 ## Como executar
 
@@ -189,72 +219,47 @@ Documentação da API:
 
 http://127.0.0.1:8001/docs
 
-O catálogo astronômico inicial é criado automaticamente
-na primeira execução.
-
 ## Testes automatizados
 
-Para executar os testes da árvore AVL:
+Para executar os testes:
 
     python -m unittest test_avl -v
 
-A implementação possui 28 testes unitários aprovados,
-abrangendo:
+### Resultado
+
+    Ran 32 tests in 0.095s
+
+    OK
+
+Todos os 32 testes unitários foram aprovados.
+
+Os testes abrangem:
 
 - Inserção;
-- Remoção;
-- Busca;
+- Remoção de nós;
+- Busca por nome e diâmetro;
 - Ordenação binária;
-- Balanceamento;
-- Rotações simples e duplas;
 - Percursos;
 - Altura e profundidade;
+- Identificação de folhas;
 - Detecção de ciclos;
+- Detecção de nós compartilhados;
+- Validação de subárvores;
+- Tratamento de valores duplicados;
 - Validação de entradas;
-- Múltiplas inserções e remoções.
+- Múltiplas inserções e remoções;
+- Ausência de rotações automáticas;
+- Validação de árvores desbalanceadas.
 
-## API REST
+## Objetivo educacional
 
-| Método | Endpoint | Função |
-|---|---|---|
-| GET | /api/tree | Retornar a árvore |
-| GET | /api/statistics | Consultar estatísticas |
-| GET | /api/search/{name} | Pesquisar por nome |
-| GET | /api/search-diameter/{diameter} | Busca binária |
-| POST | /api/nodes | Cadastrar corpo celeste |
-| PUT | /api/nodes/{name} | Editar corpo celeste |
-| DELETE | /api/nodes/{name} | Remover corpo celeste |
-| GET | /api/traversal/{algorithm} | Executar percurso |
-| GET | /api/leaves | Identificar folhas |
-| GET | /api/path/{name} | Consultar caminho |
-| GET | /api/category/{category} | Filtrar categoria |
-| GET | /api/validate | Validar a estrutura AVL |
-| GET | /api/rotations | Consultar rotações |
-| POST | /api/reset | Restaurar catálogo inicial |
+Demonstrar a aplicação prática dos conceitos
+de árvores binárias de busca, utilizando uma
+interface interativa que permite acompanhar
+o funcionamento dos algoritmos.
 
-## Evolução do projeto
-
-O AstroTree foi inicialmente desenvolvido utilizando uma
-árvore genérica para representar relações astronômicas.
-
-Posteriormente, o projeto evoluiu para uma árvore binária
-de busca autobalanceável, incorporando ordenação numérica,
-busca binária, rotações e novos algoritmos de percurso.
-
-## Observações
-
-Os diâmetros utilizados são valores aproximados para
-finalidades educacionais.
-
-As conexões da árvore representam relações de ordenação
-numérica, e não relações orbitais entre corpos celestes.
-
-A implementação atual utiliza diâmetros únicos como chaves.
-
-Uma árvore AVL balanceada não é necessariamente uma
-árvore binária perfeita.
-
-A aplicação é destinada ao uso acadêmico e local.
+Os valores astronômicos são aproximados e
+utilizados para fins educacionais.
 
 ---
 
@@ -262,8 +267,8 @@ A aplicação é destinada ao uso acadêmico e local.
 
 **Eduarda Victória Feitosa da Silva**
 
-Estudante de Engenharia de Software
+Engenharia de Software
 
 Centro Universitário Católica do Tocantins
 
-Projeto acadêmico — Estruturas de Dados | 2026
+Estruturas de Dados | 2026

@@ -5,10 +5,11 @@ from math import isfinite
 from avl_node import AVLNode
 
 
-class AVLTree:
+class BinarySearchTree:
 
     def __init__(self):
         self.root = None
+        # Mantido temporariamente para compatibilidade com a API antiga.
         self.rotations = []
 
     # ==========================================
@@ -38,82 +39,6 @@ class AVLTree:
             self.get_height(node.left)
             - self.get_height(node.right)
         )
-
-    # ==========================================
-    # ROTAÇÕES
-    # ==========================================
-
-    def rotate_right(self, node):
-
-        new_root = node.left
-        temporary = new_root.right
-
-        new_root.right = node
-        node.left = temporary
-
-        self.update_height(node)
-        self.update_height(new_root)
-
-        self.rotations.append({
-            "type": "Rotação à direita",
-            "pivot": node.name,
-            "new_root": new_root.name
-        })
-
-        return new_root
-
-    def rotate_left(self, node):
-
-        new_root = node.right
-        temporary = new_root.left
-
-        new_root.left = node
-        node.right = temporary
-
-        self.update_height(node)
-        self.update_height(new_root)
-
-        self.rotations.append({
-            "type": "Rotação à esquerda",
-            "pivot": node.name,
-            "new_root": new_root.name
-        })
-
-        return new_root
-
-    # ==========================================
-    # BALANCEAMENTO AUTOMÁTICO
-    # ==========================================
-
-    def balance(self, node):
-
-        self.update_height(node)
-
-        factor = self.get_balance(node)
-
-        # Lado esquerdo mais pesado
-        if factor > 1:
-
-            # Caso esquerda-direita (LR)
-            if self.get_balance(node.left) < 0:
-
-                node.left = self.rotate_left(node.left)
-
-            # Caso esquerda-esquerda (LL)
-            return self.rotate_right(node)
-
-        # Lado direito mais pesado
-        if factor < -1:
-
-            # Caso direita-esquerda (RL)
-            if self.get_balance(node.right) > 0:
-
-                node.right = self.rotate_right(node.right)
-
-            # Caso direita-direita (RR)
-            return self.rotate_left(node)
-
-        return node
 
     # ==========================================
     # INSERÇÃO
@@ -176,7 +101,9 @@ class AVLTree:
                 new_node
             )
 
-        return self.balance(node)
+        # Atualiza a altura sem realizar rotações.
+        self.update_height(node)
+        return node
 
     # ==========================================
     # BUSCA BINÁRIA POR DIÂMETRO
@@ -284,7 +211,9 @@ class AVLTree:
                 successor.diameter
             )
 
-        return self.balance(node)
+        # Atualiza a altura sem realizar rotações.
+        self.update_height(node)
+        return node
 
     def _largest(self, node):
 
@@ -501,10 +430,18 @@ class AVLTree:
         return None
 
     # ==========================================
-    # VALIDAR ESTRUTURA AVL
+    # VALIDAR A ÁRVORE BINÁRIA DE BUSCA
     # ==========================================
 
+    def is_valid_bst(self):
+        """Valida a ordenação, a altura e a ausência de ciclos."""
+        return self._validate_tree(require_balance=False)
+
     def is_balanced(self):
+        """Informa se a ABB está equilibrada, sem modificá-la."""
+        return self._validate_tree(require_balance=True)
+
+    def _validate_tree(self, require_balance):
 
         visited = set()
 
@@ -543,7 +480,7 @@ class AVLTree:
             valid = (
                 left_valid
                 and right_valid
-                and abs(left_height - right_height) <= 1
+                and (not require_balance or abs(left_height - right_height) <= 1)
                 and node.height == actual_height
             )
 
@@ -598,3 +535,7 @@ class AVLTree:
                 prefix + "    ",
                 "D"
             )
+
+
+# Alias temporário para manter os imports da API e do armazenamento.
+AVLTree = BinarySearchTree

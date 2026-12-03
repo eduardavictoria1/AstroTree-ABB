@@ -1,4 +1,3 @@
-
 from pathlib import Path
 from threading import RLock
 from math import isfinite
@@ -16,16 +15,16 @@ from avl_storage import (
     dict_to_node
 )
 
-from avl_tree import AVLTree
+from avl_tree import BinarySearchTree
 
 
 BASE_DIR = Path(__file__).resolve().parent
 
 
 app = FastAPI(
-    title="AstroTree AVL API",
-    description="Explorador astronômico com árvore binária de busca AVL",
-    version="2.0.0"
+    title="AstroTree ABB API",
+    description="Explorador astronômico com árvore binária de busca tradicional",
+    version="3.0.0"
 )
 
 
@@ -203,7 +202,7 @@ def get_statistics():
             )
 
         return {
-            "tree_type": "AVL",
+            "tree_type": "ABB",
 
             "root": tree.root.name if tree.root else None,
 
@@ -218,6 +217,7 @@ def get_statistics():
             "edges": max(0, total - 1),
 
             "balanced": tree.is_balanced(),
+            "valid": tree.is_valid_bst(),
 
             "root_balance_factor": tree.get_balance(tree.root),
 
@@ -320,8 +320,9 @@ def create_body(body: CelestialBody):
         return {
             "success": True,
             "message": message,
-            "rotations": tree.rotations,
-            "balanced": tree.is_balanced()
+            "rotations": [],
+            "balanced": tree.is_balanced(),
+            "valid": tree.is_valid_bst()
         }
 
 
@@ -369,28 +370,25 @@ def update_body(name: str, body: CelestialBody):
 
             node.description = body.description
 
-            tree.rotations = []
-
             save_avl(tree)
 
             return {
                 "success": True,
                 "message": "Informações atualizadas.",
                 "rotations": [],
-                "balanced": tree.is_balanced()
+                "balanced": tree.is_balanced(),
+                "valid": tree.is_valid_bst()
             }
 
         # Se a chave mudou, remover e inserir novamente.
 
-        candidate = AVLTree()
+        candidate = BinarySearchTree()
 
         candidate.root = dict_to_node(
             node_to_dict(tree.root)
         )
 
         candidate.remove(node.diameter)
-
-        removal_rotations = list(candidate.rotations)
 
         success, message = candidate.insert(
             body.name,
@@ -406,10 +404,6 @@ def update_body(name: str, body: CelestialBody):
                 detail=message
             )
 
-        candidate.rotations = (
-            removal_rotations + candidate.rotations
-        )
-
         save_avl(candidate)
 
         tree = candidate
@@ -417,8 +411,9 @@ def update_body(name: str, body: CelestialBody):
         return {
             "success": True,
             "message": "Nó atualizado e árvore reorganizada.",
-            "rotations": tree.rotations,
-            "balanced": tree.is_balanced()
+            "rotations": [],
+            "balanced": tree.is_balanced(),
+            "valid": tree.is_valid_bst()
         }
 
 
@@ -449,8 +444,9 @@ def delete_body(name: str):
         return {
             "success": True,
             "message": message,
-            "rotations": tree.rotations,
-            "balanced": tree.is_balanced()
+            "rotations": [],
+            "balanced": tree.is_balanced(),
+            "valid": tree.is_valid_bst()
         }
 
 
@@ -582,7 +578,7 @@ def search_category(category: str):
 
 
 # ==========================================
-# VALIDAR ÁRVORE AVL
+# VALIDAR ÁRVORE BINÁRIA DE BUSCA
 # ==========================================
 
 @app.get("/api/validate")
@@ -590,24 +586,25 @@ def validate_tree():
 
     with lock:
 
-        valid = tree.is_balanced()
+        valid = tree.is_valid_bst()
 
         return {
             "valid": valid,
-            "tree_type": "AVL",
+            "balanced": tree.is_balanced() if valid else False,
+            "tree_type": "ABB",
             "ordering": "Maiores à esquerda e menores à direita",
             "total_nodes": tree.count_nodes() if valid else None,
-            "height": tree.height(),
+            "height": tree.height() if valid else None,
             "message": (
-                "Estrutura AVL válida."
+                "Estrutura da ABB válida."
                 if valid
-                else "Estrutura AVL inválida."
+                else "Estrutura da ABB inválida."
             )
         }
 
 
 # ==========================================
-# HISTÓRICO DA ÚLTIMA OPERAÇÃO
+# COMPATIBILIDADE COM A INTERFACE ANTIGA (SEM ROTAÇÕES)
 # ==========================================
 
 @app.get("/api/rotations")
@@ -616,8 +613,8 @@ def get_rotations():
     with lock:
 
         return {
-            "total": len(tree.rotations),
-            "rotations": tree.rotations
+            "total": 0,
+            "rotations": []
         }
 
 
@@ -640,6 +637,7 @@ def reset_tree():
 
         return {
             "success": True,
-            "message": "Catálogo AVL restaurado.",
-            "balanced": tree.is_balanced()
+            "message": "Catálogo inicial da ABB restaurado.",
+            "balanced": tree.is_balanced(),
+            "valid": tree.is_valid_bst()
         }
