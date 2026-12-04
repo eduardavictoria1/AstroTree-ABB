@@ -7,15 +7,15 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from avl_storage import (
-    initialize_avl,
-    save_avl,
-    create_initial_avl,
+from bst_storage import (
+    initialize_bst,
+    save_bst,
+    create_initial_bst,
     node_to_dict,
     dict_to_node
 )
 
-from avl_tree import BinarySearchTree
+from bst_tree import BinarySearchTree
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -28,7 +28,7 @@ app = FastAPI(
 )
 
 
-tree = initialize_avl()
+tree = initialize_bst()
 lock = RLock()
 
 
@@ -315,7 +315,7 @@ def create_body(body: CelestialBody):
                 detail=message
             )
 
-        save_avl(tree)
+        save_bst(tree)
 
         return {
             "success": True,
@@ -370,7 +370,7 @@ def update_body(name: str, body: CelestialBody):
 
             node.description = body.description
 
-            save_avl(tree)
+            save_bst(tree)
 
             return {
                 "success": True,
@@ -404,7 +404,7 @@ def update_body(name: str, body: CelestialBody):
                 detail=message
             )
 
-        save_avl(candidate)
+        save_bst(candidate)
 
         tree = candidate
 
@@ -439,7 +439,7 @@ def delete_body(name: str):
                 detail=message
             )
 
-        save_avl(tree)
+        save_bst(tree)
 
         return {
             "success": True,
@@ -629,9 +629,9 @@ def reset_tree():
 
     with lock:
 
-        candidate = create_initial_avl()
+        candidate = create_initial_bst()
 
-        save_avl(candidate)
+        save_bst(candidate)
 
         tree = candidate
 

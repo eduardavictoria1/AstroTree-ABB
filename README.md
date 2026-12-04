@@ -176,10 +176,10 @@ para que a estrutura seja considerada válida.
     ├── templates/
     │   └── index.html
     ├── api.py
-    ├── avl_node.py
-    ├── avl_tree.py
-    ├── avl_storage.py
-    ├── test_avl.py
+    ├── bst_node.py
+    ├── bst_tree.py
+    ├── bst_storage.py
+    ├── test_bst.py
     ├── requirements.txt
     ├── .gitignore
     └── README.md
@@ -223,7 +223,7 @@ http://127.0.0.1:8001/docs
 
 Para executar os testes:
 
-    python -m unittest test_avl -v
+    python -m unittest test_bst -v
 
 ### Resultado
 

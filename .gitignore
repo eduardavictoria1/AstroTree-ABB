@@ -30,8 +30,10 @@ Thumbs.db
 
 # Dados locais gerados pelo sistema
 data.json
-avl_data.json
+bst_data.json
 
 # Cache de testes
 .pytest_cache/
 .coverage
+
+avl_data.json

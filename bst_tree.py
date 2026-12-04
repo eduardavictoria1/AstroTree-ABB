@@ -2,7 +2,7 @@
 from collections import deque
 from math import isfinite
 
-from avl_node import AVLNode
+from bst_node import BSTNode
 
 
 class BinarySearchTree:
@@ -69,7 +69,7 @@ class BinarySearchTree:
         if self.search_name(name) is not None:
             return False, "Já existe um nó com esse nome."
 
-        new_node = AVLNode(
+        new_node = BSTNode(
             name,
             diameter,
             category,
@@ -538,4 +538,4 @@ class BinarySearchTree:
 
 
 # Alias temporário para manter os imports da API e do armazenamento.
-AVLTree = BinarySearchTree
+

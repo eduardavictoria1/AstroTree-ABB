@@ -1,5 +1,5 @@
 
-class AVLNode:
+class BSTNode:
 
     def __init__(self, name, diameter, category, description=""):
 

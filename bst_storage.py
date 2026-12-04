@@ -1,11 +1,11 @@
 import json
 from pathlib import Path
 
-from avl_node import AVLNode
-from avl_tree import BinarySearchTree
+from bst_node import BSTNode
+from bst_tree import BinarySearchTree
 
 # Nome preservado para carregar os dados existentes.
-FILE_PATH = Path(__file__).resolve().parent / "avl_data.json"
+FILE_PATH = Path(__file__).resolve().parent / "bst_data.json"
 
 
 def node_to_dict(node):
@@ -27,7 +27,7 @@ def dict_to_node(data):
     if data is None:
         return None
 
-    node = AVLNode(
+    node = BSTNode(
         data["name"],
         data["diameter"],
         data["category"],
@@ -40,7 +40,7 @@ def dict_to_node(data):
 
 
 # Nomes das funções preservados para compatibilidade com api.py.
-def save_avl(tree):
+def save_bst(tree):
     data = node_to_dict(tree.root)
     temporary_file = FILE_PATH.with_suffix(".tmp")
 
@@ -50,7 +50,7 @@ def save_avl(tree):
     temporary_file.replace(FILE_PATH)
 
 
-def load_avl():
+def load_bst():
     if not FILE_PATH.exists():
         return None
 
@@ -67,7 +67,7 @@ def load_avl():
     return tree
 
 
-def create_initial_avl():
+def create_initial_bst():
     tree = BinarySearchTree()
 
     bodies = [
@@ -97,16 +97,16 @@ def create_initial_avl():
     return tree
 
 
-def initialize_avl():
-    tree = load_avl()
+def initialize_bst():
+    tree = load_bst()
     if tree is None:
-        tree = create_initial_avl()
-        save_avl(tree)
+        tree = create_initial_bst()
+        save_bst(tree)
     return tree
 
 
 if __name__ == "__main__":
-    tree = initialize_avl()
+    tree = initialize_bst()
     tree.display()
     print("\n" + "=" * 45)
     print("Total de nós:", tree.count_nodes())

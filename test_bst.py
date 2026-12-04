@@ -1,7 +1,7 @@
 
 import unittest
 
-from avl_tree import BinarySearchTree
+from bst_tree import BinarySearchTree
 
 
 class TestBinarySearchTree(unittest.TestCase):
